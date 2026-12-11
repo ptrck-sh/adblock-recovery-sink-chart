@@ -3,14 +3,14 @@ stages:
   - test
   - publish
 include:
-  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/base@1.0.0
+  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/base@1.0.1
     inputs:
       runner_tags:
         - homelab
-  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/pre-commit@1.0.0
-  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/security@1.0.0
-  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/alint-fix@1.0.0
-  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/helm@1.0.0
+  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/pre-commit@1.0.1
+  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/security@1.0.1
+  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/alint-fix@1.0.1
+  - component: $CI_SERVER_FQDN/ptrck-sh/templates/ci-components/helm@1.0.1
     inputs:
       image: alpine/helm:3.21.2
 
@@ -28,7 +28,7 @@ init:helm:
 helm:lint:
   stage: lint
   image:
-    name: alpine/helm:4.3.2
+    name: alpine/helm:4.3.3
     entrypoint: [""]
   script:
     - helm lint . --set pki.existingSecret=ci --set ingress.enabled=false --set service.sink.type=LoadBalancer
@@ -41,7 +41,7 @@ helm:lint:
 helm:unittest:
   stage: test
   image:
-    name: alpine/helm:4.3.2
+    name: alpine/helm:4.3.3
     entrypoint: [""]
   before_script:
     - apk add --no-cache git
@@ -57,7 +57,7 @@ helm:unittest:
 helm:verify-image:
   stage: test
   image:
-    name: alpine/helm:4.3.2
+    name: alpine/helm:4.3.3
     entrypoint: [""]
   variables:
     IMAGE_REPOSITORY: quay.io/ptrck-sh/adblock-recovery-sink
